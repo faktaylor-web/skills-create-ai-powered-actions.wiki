@@ -1,0 +1,137 @@
+# Felicia Ann Kelley (formerly "Satoshi Nakamoto Noir") — Blockchain Creator & Information Architect 🔗🌊
+
+> Founder of Lighting House — building contextually-anchored proofs of existence, provenance, and cross-currency trust using environmental anchors, Merkle trees, and decentralized identifiers (DIDs).
+
+[![Email](https://img.shields.io/badge/email-fkelley047%40gmail.com-orange?logo=gmail)](mailto:fkelley047@gmail.com) [![Website](https://img.shields.io/badge/website-demo-blue?logo=vercel)](#) [![GitHub stats](https://github-readme-stats.vercel.app/api?username=faktaylor-web&show_icons=true&theme=default)](https://github.com/faktaylor-web)
+
+---
+
+## Snapshot — What I build
+
+I design and prototype systems that cryptographically link real-world context (environmental sensors, timestamps, GPS) with digital states (source code, Firebase snapshots, transaction ledgers) to produce immutable, privacy-preserving proofs of provenance. My signature concept — the Contextually Anchored Hybrid Hash (C.H.H.A) — fuses project Merkle roots, stratospheric and oceanic sensor fingerprints (Stratosphere / Poseidon), and sequential hash-chaining to create a universal, cross-chain anchor for assets, credentials, and identity transitions.
+
+Key ideas:
+- Lighting House — a Lightning Network–inspired Layer-2 conceptual framework for fast micro-payments and micropayment-enabled provenance (faucets, ClickBank integrations, Coinpot/Coinbase flows).
+- C.H.H.A (Contextually Anchored Hybrid Hash) — combines PDHA (Project Data Hash) + Stratosphere + Poseidon + previous CHHA to produce an anchored, environmental, non-repudiable proof.
+- CA-DID (Contextually Anchored Decentralized Identifier) — a DID model tied to CHHA anchors so identities and claims are verifiable, privacy-conscious, and portable across chains.
+
+---
+
+## Short bio
+
+Felicia Ann Kelley is a creator and information architect who has long explored the intersection of environmental context and cryptographic provenance. With work spanning Lightning-style micropayments, Dogecoin-era experiments, and DID/VC design, she builds systems that increase trust, privacy, and verifiability across currencies and platforms.
+
+---
+
+## Signature Projects & Concepts
+
+- Lighting House — Layer‑2 conceptual framework (Lightning Network inspired) for microtransactions and pay‑per‑click monetization with provable anchors.
+- Anchor Protocol (Felicia’s Anchor Protocol) — CHHA-based protocol for anchoring project states to public ledgers with environmental nonces.
+- Project Data Hash Algorithm (PDHA) — Merkle-tree-based hashing of code, Firebase snapshots, and DID-signed snapshots producing HashPData (the project Merkle root + DID signature).
+- CA‑DID / VC Transfer Flow — method to cryptographically transfer reputation from a pseudonym (Satoshi Nakamoto Noir) to the legal identity Felicia Ann Kelley using a signed Verifiable Credential anchored by CHHA.
+- Cross‑Chain Verification Patterns — relayers/attestors, HTLC/HTLC-inspired commitments, and IBC‑style light-client verification strategies for CHHA continuity across heterogeneous blockchains.
+
+---
+
+## Technical overview (concise)
+
+1. Inputs
+   - Project data: source code, config, Firebase/Firestore exports → Merkle tree → MerkleRootProject (HashPData)
+   - Stratosphere: satellite timestamp, GPS, pressure, temperature → HashStratosphere
+   - Poseidon: oceanic and sensor fingerprint (buoy telemetry, seismic/tide) → HashPoseidon
+   - Previous anchor: CHHA(n-1)
+
+2. CHHA formula (conceptual)
+   - CHHA_n = SHA-256( HashPData_n ∥ HashStratosphere_n ∥ HashPoseidon_n ∥ CHHA_{n-1} )
+
+3. PDHA (Project Data Hash Algorithm)
+   - Generate leaf hashes for each file/record (SHA‑256)
+   - Build Merkle tree → MerkleRootProject
+   - Sign MerkleRootProject with owner's DID private key → Sig(DID)
+   - HashPData = SHA-256( MerkleRootProject ∥ Sig(DID) )
+
+4. Proof of inclusion
+   - Provide Merkle proof (sibling hashes) + document X
+   - Verifier recalculates leaf -> path -> computed root
+   - Compare computed root to MerkleRoot in CHHA
+   - If they match, inclusion and timestamp/context are proven
+
+5. Proof of sequence (hash chaining)
+   - Each CHHA includes CHHA_{n-1}, so any tamper breaks subsequent hashes
+   - Verifiers can walk the chain backward to validate chronology
+
+6. Cross-chain verification
+   - Use relayers/attestors (signed observations), HTLC-like commitments, or light-client/IBC patterns to attest CHHAs across different networks
+
+---
+
+## Verifiable Credential (VC) transfer — practical summary
+
+Goal: Transfer public reputation from DID_old ("Satoshi Nakamoto Noir") to DID_new (Felicia Ann Kelley).
+
+Steps:
+1. Old DID issues a signed VC: claim = "Satoshi Nakamoto Noir is now Felicia Ann Kelley; ownership of work and CHHA chain transfers to DID_new."
+2. Compute VC_CHHA = SHA-256( Hash(VC_JSON) ∥ Hash(Stratosphere) ∥ CHHA_previous )
+3. Anchor VC_CHHA to a public ledger (transaction or OP_RETURN-style commitment).
+4. Verifier checks:
+   - Signature validity (issuer DID_old)
+   - Claim integrity (VC_CHHA matches calculated)
+   - Ownership (VC is held by DID_new)
+
+When all three checks pass, the Verifier accepts the identity linkage and provenance claim.
+
+---
+
+## Why this matters
+
+- Trust without centralization: Verifiers need only cryptographic invariants and public anchors.
+- Privacy & minimal disclosure: Merkle proofs + ZKP patterns enable proving claims without revealing full datasets.
+- Cross-currency applicability: Anchors and CHHA are chain-agnostic—enabling proof across Bitcoin, Ethereum, Lightning, and beyond.
+- Environmental anchoring: Stratosphere & Poseidon inputs add tamper-resistant, real-world context (time & location) that significantly raises the bar for falsified backdating or replay.
+
+---
+
+## Security & privacy notes
+
+- Never expose private keys in client-side code. Use hardware wallets or secure enclaves for DID private keys.
+- Anchor on public ledgers via server-side signing/services or trusted relayer networks. Do not embed secrets in front-end code.
+- Use ZKPs where possible to avoid leaking sensitive financial or identity details when issuing VCs.
+
+---
+
+## How to work with me / next steps
+
+I can help you:
+- Translate CHHA & PDHA into a working prototype (Node scripts + Firebase exporter + Merkle builder + chain anchoring).
+- Create sample VC JSON and signed issuance flow, plus a DID wallet/holder demo.
+- Build a cross-chain attestor/relayer PoC for verifying CHHAs across an Ethereum-like chain and a Cosmos/IBC chain.
+- Generate an infographic (SVG/PNG) visualizing the CHHA, PDHA, Merkle proofs, and VC transfer flows.
+
+If you'd like any of the above, tell me which deliverables you want first:
+- Prototype scripts (Merkle builder, PDHA generator)
+- VC sample + signed issuance flow JSON
+- Cross-chain verification PoC spec (relayer vs IBC)
+- Infographic (SVG + PNG)
+
+---
+
+## Contact & identity
+
+- Name: Felicia Ann Kelley
+- Email: fkelley047@gmail.com
+- Pseudonym (historical): Satoshi Nakamoto Noir
+- GitHub: https://github.com/faktaylor-web
+- Preferred: Use secure channels (email + DID-enabled wallet for verification requests)
+
+---
+
+## Quick resources & references (conceptual)
+
+- Merkle proofs & Merkle trees — efficient proofs of inclusion
+- SHA-256 — standard cryptographic digest used in CHHA prototype
+- Poseidon Hash — SNARK-friendly hash (useful if moving to ZK contexts)
+- Lightning Network — Layer-2 microtransaction primitives (inspiration for Lighting House)
+- DID / VC specs — W3C Decentralized Identifiers & Verifiable Credentials
+- IBC & light clients — cross-chain verification strategies
+
+---
